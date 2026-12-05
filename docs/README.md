@@ -1,22 +1,38 @@
-# System_Design docs
+# System_Design: documentation
 
-This folder holds the project documentation. It covers two demo applications in this repository: the Bloom Filter simulator and the Socket.IO chat application.
+The repository holds two independent system-design demos: a Bloom Filter simulator (React and Vite front end, Express API, PostgreSQL) and a real-time chat application (Express 5 and Socket.IO 4). The two share no code; each is a separate npm project.
 
-## What is in this folder
+## The five pillars
 
-| Folder or file | What it holds |
-|----------------|---------------|
-| [architecture/README.md](architecture/README.md) | arc42 architecture documentation, one file per section (12 sections) |
-| [adr/README.md](adr/README.md) | Architecture Decision Records (ADRs) and the ADR template |
-| [requirements/traceability-matrix.md](requirements/traceability-matrix.md) | Requirements traceability matrix (RTM): requirements, design, code, tests and status |
+| # | Pillar | What it answers | Start here |
+|---|--------|-----------------|------------|
+| 1 | Docs as Code | How these docs are written, reviewed and kept current | [01-docs-as-code](01-docs-as-code/README.md) |
+| 2 | arc42 | The whole architecture, in 12 standard sections | [02-arc42](02-arc42/README.md) |
+| 3 | C4 model | Architecture diagrams: context, containers, components, code | [03-c4-model](03-c4-model/README.md) |
+| 4 | ADR (MADR) | Why each significant technical decision was made | [04-adr](04-adr/README.md) |
+| 5 | RTM | Requirement, design, code and test, and the gaps | [05-rtm](05-rtm/README.md) |
 
-The repository root also has `ARCHITECTURE.md` and `CLAUDE.md`. Those files are notes for AI coding assistants. They are not part of this docs set.
+## Where to start
 
-## Docs as code
+| You are | Read |
+|---------|------|
+| New to the repository | [arc42 §1 Introduction](02-arc42/01-introduction-and-goals.md), then [C4 Level 1](03-c4-model/01-system-context.md) and [Level 2](03-c4-model/02-container.md) |
+| About to change the code | [Docs as Code guide](01-docs-as-code/README.md) and [ADR index](04-adr/README.md) |
+| Reviewing or testing | [Traceability matrix](05-rtm/README.md) and [arc42 §11 risks](02-arc42/11-risks-and-technical-debt.md) |
+| Running or deploying a demo | [arc42 §7 Deployment view](02-arc42/07-deployment-view.md) |
 
-- Docs live in the repository next to the code. There is no separate wiki.
-- All docs are Markdown. Diagrams are Mermaid blocks that render on GitHub.
-- A change to the code that changes its design, behaviour or requirements updates the matching docs in the same pull request.
-- A new architectural decision gets a new ADR. Accepted ADRs are never rewritten. To change a decision, write a new ADR that supersedes the old one and update the old ADR's status.
-- Every new requirement gets a row in the RTM. Its status changes when the code or the tests change.
-- Docs must describe what the code does. Anything that is inferred is marked `(inferred)`.
+## Other documentation
+
+These files are outside `docs/` and are not part of this docs set. They are project notes, and the repository's own READMEs:
+
+* `README.md` (repository root): a title only.
+* `Bloom Filter/README.md`: the Bloom Filter simulator's README (run instructions, API reference, licence text).
+* `Web Socket/Chat Application/readme`: the chat README (features, run instructions, future work).
+* `ARCHITECTURE.md`, `CLAUDE.md` and `Instruction.md` (repository root): notes for AI coding assistants. Read them as notes, not as specifications. `ARCHITECTURE.md` assumes the backend `.gitignore` excludes a real `.env` file; that file is empty (see [arc42 §11](02-arc42/11-risks-and-technical-debt.md), R8).
+* `Bloom_Filter_Backend.md`, `Bloom_Filter_Database.md`, `Bloom_Filter_Frontend.md`, `Chat_Application_Client.md`, `Chat_Application_Server.md`, `CircuitBreaker_Placeholder.md` (repository root): small component notes linked from `ARCHITECTURE.md`. `CircuitBreaker/` is an empty folder.
+
+## Status
+
+| Generated | Commit | Scope |
+|-----------|--------|-------|
+| 2026-12-06 | `c4c2a1e` | Whole repository. Moved to the five-pillar layout; facts re-checked against the code; ADR-0007 added. |
